@@ -1,9 +1,14 @@
 import { useTranslations } from 'next-intl';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Phone, MapPin } from 'lucide-react';
 
 import { Link } from '@/i18n/navigation';
 import { GlyphDivider } from '@/components/Glyphs';
 import { LogoMark } from '@/components/brand/LogoMark';
+import { WHATSAPP_NUMBER } from '@/lib/whatsapp';
+
+// Same number as the WhatsApp links (lib/whatsapp.ts), spaced out for display:
+// 201017810711 -> +20 10 17810711.
+const DISPLAY_PHONE = `+${WHATSAPP_NUMBER.slice(0, 2)} ${WHATSAPP_NUMBER.slice(2, 4)} ${WHATSAPP_NUMBER.slice(4)}`;
 
 const EXPLORE = [
   { key: 'home', href: '/' },
@@ -68,22 +73,13 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-3 text-sm text-pharaoh-cream/70">
               <li className="flex items-center gap-2.5">
-                <Mail className="size-4 shrink-0 text-pharaoh-gold" />
-                <a
-                  href={`mailto:${t('footer.email')}`}
-                  className="transition-colors hover:text-pharaoh-gold"
-                >
-                  {t('footer.email')}
-                </a>
-              </li>
-              <li className="flex items-center gap-2.5">
                 <Phone className="size-4 shrink-0 text-pharaoh-gold" />
                 <a
-                  href={`tel:${t('footer.phone').replace(/\s/g, '')}`}
+                  href={`tel:+${WHATSAPP_NUMBER}`}
                   className="transition-colors hover:text-pharaoh-gold"
                   dir="ltr"
                 >
-                  {t('footer.phone')}
+                  {DISPLAY_PHONE}
                 </a>
               </li>
               <li className="flex items-start gap-2.5">
