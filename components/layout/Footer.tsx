@@ -1,4 +1,4 @@
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { Phone, MapPin } from 'lucide-react';
 
 import { Link } from '@/i18n/navigation';
@@ -17,6 +17,8 @@ const EXPLORE = [
 ] as const;
 
 export function Footer() {
+  const locale = useLocale();
+  const isArabic = locale === 'ar';
   const t = useTranslations('common');
   const year = new Date().getFullYear();
 
@@ -94,7 +96,23 @@ export function Footer() {
           <p>
             © {year} {t('brandName')}. {t('footer.rights')}
           </p>
-          <p>{t('footer.madeWith')}</p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <p>{t('footer.madeWith')}</p>
+            <span aria-hidden="true" className="text-pharaoh-cream/25">
+              ·
+            </span>
+            <p>
+              {isArabic ? 'تطوير ' : 'Engineered by '}
+              <a
+                href={isArabic ? 'https://dogethertech.com/' : 'https://dogethertech.com/en'}
+                target="_blank"
+                rel="noopener noreferrer nofollow"
+                className="underline decoration-pharaoh-gold/40 underline-offset-4 transition-colors hover:text-pharaoh-gold"
+              >
+                {isArabic ? 'دوجيذر تك' : 'DoGether Tech'}
+              </a>
+            </p>
+          </div>
         </div>
       </div>
     </footer>

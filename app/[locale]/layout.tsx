@@ -44,9 +44,28 @@ export default async function LocaleLayout({
   const sansClass =
     locale === 'ar' ? cairo.variable : locale === 'ru' ? inter.variable : poppins.variable;
 
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'TriPyramids',
+    url: `https://www.tripyramids.online/${locale}`,
+    inLanguage: locale,
+    creator: {
+      '@type': 'Organization',
+      '@id': 'https://dogethertech.com/#business',
+      name: 'DoGether Tech',
+      alternateName: 'دوجيذر تك',
+      url: 'https://dogethertech.com/',
+    },
+  };
+
   return (
     <html lang={locale} dir={dir} className={`${sansClass} ${playfair.variable}`}>
       <body className="flex min-h-dvh flex-col bg-pharaoh-black">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
+        />
         <NextIntlClientProvider messages={messages}>
           <a
             href="#main-content"
